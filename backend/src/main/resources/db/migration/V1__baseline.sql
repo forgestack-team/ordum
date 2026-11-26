@@ -1,5 +1,5 @@
 CREATE TABLE users (
-    id              BIGINT        GENERATED ALWAYS AS IDENTITY,
+    id              UUID          DEFAULT gen_random_uuid(),
     name            VARCHAR(150)  NOT NULL,
     email           VARCHAR(255)  NOT NULL,
     phone           VARCHAR(16),
