@@ -108,6 +108,8 @@ Considerando a disponibilidade semanal de cada integrante e reservando **~20% do
      - *(Para a evolução de recorrências e transferências)* `V5__create_recurrences_table.sql` e `V6__create_transfers_table.sql`.
 
 ### 3.4. Criar Diagrama de Relacionamento das Tabelas (DER)
+> **Nota:** os diagramas desta seção são a referência original da Sprint 2 (com `BIGINT`, `reference_date` e recorrências). A modelagem vigente, definida na planning da Sprint 3, está em [MODELAGEM.md](MODELAGEM.md).
+
 - **O que fazer:**
   1. Elaborar e validar em equipe o DER (pode usar Mermaid `erDiagram`, dbdiagram.io ou Draw.io e salvar em `docs/MODELAGEM.md`).
   2. Garantir que o DER contemple as regras de negócio de [REGRAS_DO_NEGOCIO.md](REGRAS_DO_NEGOCIO.md):

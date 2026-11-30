@@ -17,6 +17,9 @@ A documentação foi criada; a aplicação ainda não está implementada neste r
 |---|---|
 | Criar conta sem informar saldo inicial | Saldo inicial zero |
 | Alterar saldo inicial | Recalcular saldo da conta e geral |
+| Marcar uma conta como não visível no saldo geral | Manter o saldo da conta, mas excluí-la do saldo geral |
+| Criar conta com tipo inválido | Rejeitar sem persistir |
+| Criar registros em qualquer tabela | Gerar UUID versão 7 e preencher `created_at` e `updated_at` |
 | Registrar despesa prevista de R$ 30 em conta com R$ 100 | Atual R$ 100; previsto R$ 70 se incluída na projeção |
 | Confirmar essa despesa | Atual R$ 70, sem duplicar o efeito na projeção |
 | Desfazer confirmação | Atual volta a R$ 100; despesa volta a pendente |

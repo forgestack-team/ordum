@@ -117,6 +117,7 @@ Este documento organiza o backlog do MVP em épicos e histórias de usuário com
 - **Quero** cadastrar, editar e listar minhas contas (ex: Nubank, Carteira, Inter),
 - **Para que** eu possa acompanhar onde meu dinheiro está guardado.
 - **Critérios de Aceite:**
+  - Cadastro com nome, instituição, tipo (corrente, poupança ou carteira), saldo inicial e visibilidade no saldo geral.
   - Saldo inicial padrão zero, permitindo customização na criação.
   - Não expor entidades JPA diretamente (usar DTOs).
   - Validação de campos obrigatórios (nome da conta não pode ser vazio).
@@ -142,6 +143,7 @@ Este documento organiza o backlog do MVP em épicos e histórias de usuário com
   - Valores monetários usando `BigDecimal` / `NUMERIC(19,2)`.
   - Datas sem componente de hora.
   - Status inicial: Pendente ou Confirmado.
+  - Campos opcionais: meio de pagamento (dinheiro, Pix ou cartão) e remetente/destinatário.
 
 #### `US-04` • Confirmação Manual de Lançamento e Reversão
 - **Como** usuário,

@@ -10,7 +10,7 @@ Criar backend com Gradle Wrapper (Java 21 + Spring Boot 4.1.2), frontend com Ang
 
 ## 2. Contas e categorias
 
-Implementar persistência, API e formulários. Permitir saldo inicial padrão zero e edição, respeitando a data de referência.
+Implementar persistência, API e formulários, seguindo a [modelagem de dados](MODELAGEM.md). Permitir saldo inicial padrão zero e edição.
 
 **Aceite:** cadastrar e editar pela interface, com dados persistidos após reiniciar a aplicação.
 

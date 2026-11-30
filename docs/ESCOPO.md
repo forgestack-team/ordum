@@ -8,7 +8,7 @@ A primeira versão terá um único contexto financeiro, sem autenticação. O de
 
 ## Funcionalidades previstas
 
-- Cadastrar e editar contas, com saldo inicial padrão zero e possibilidade de alteração.
+- Cadastrar e editar contas (nome, instituição, tipo e visibilidade no saldo geral), com saldo inicial padrão zero e possibilidade de alteração.
 - Consultar saldo geral e saldo separado por conta.
 - Cadastrar e editar categorias.
 - Cadastrar, editar e excluir receitas e despesas com data prevista.
@@ -22,7 +22,8 @@ A primeira versão terá um único contexto financeiro, sem autenticação. O de
 ## Evolução posterior
 
 1. Contas de usuários, autenticação e isolamento dos dados de cada pessoa.
-2. Gestão mais completa: cartões, parcelamentos, metas e planejamento financeiro, conforme prioridades futuras do grupo.
+2. Investimentos (contas e lançamentos de investimento), a modelar quando o grupo priorizar.
+3. Gestão mais completa: cartões, parcelamentos, metas e planejamento financeiro, conforme prioridades futuras do grupo.
 
 Importação bancária, publicação pública e moedas diferentes do real não fazem parte do MVP planejado.
 

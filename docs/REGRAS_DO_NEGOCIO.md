@@ -4,13 +4,17 @@ Estas regras descrevem o comportamento planejado para o MVP.
 
 ## Contas e saldo inicial
 
-Cada conta terá nome, saldo inicial e data de referência. O saldo inicial será zero por padrão, mas poderá ser informado e alterado. Alterá-lo recalculará os saldos derivados, sem criar uma receita ou despesa artificial.
+Cada conta terá nome, instituição financeira (ex.: Nubank), tipo (corrente, poupança ou carteira), saldo inicial e uma indicação de visibilidade no saldo geral. O saldo inicial será zero por padrão, mas poderá ser informado e alterado. Alterá-lo recalculará os saldos derivados, sem criar uma receita ou despesa artificial. A conta guarda apenas o saldo inicial; o saldo atual é sempre calculado.
+
+Uma conta marcada como não visível no saldo geral (por exemplo, uma reserva de emergência) continua com saldo próprio, mas não entra no saldo geral nem nos totais da tela inicial.
+
+> **Pendente:** a data de referência da conta, descrita nos parágrafos seguintes, não está na primeira versão da tabela `accounts` (Sprint 3). Até a decisão do grupo, não há validação de lançamentos anteriores à referência.
 
 Não serão aceitos lançamentos anteriores à referência da conta. A alteração dessa referência não poderá tornar registros existentes incompatíveis; os detalhes de validação serão definidos antes da implementação.
 
 ## Receitas e despesas
 
-Cada lançamento terá descrição, valor positivo, tipo (receita ou despesa), categoria, conta e data prevista. Começará pendente. A passagem da data prevista não o confirmará automaticamente.
+Cada lançamento terá descrição, valor positivo, tipo (receita ou despesa), categoria, conta e data prevista. Também poderá informar o meio de pagamento (dinheiro, Pix ou cartão) e o remetente ou destinatário, o que permite diferenciar pagamentos parecidos (por exemplo, contas de energia de locais distintos). Começará pendente. A passagem da data prevista não o confirmará automaticamente.
 
 A confirmação manual registrará a data efetiva de pagamento ou recebimento. Desfazer a confirmação removerá seu efeito sobre o saldo atual e devolverá o lançamento às pendências. Editar ou excluir um lançamento confirmado deverá atualizar os saldos correspondentes.
 
@@ -18,7 +22,7 @@ Valores serão representados em reais, com duas casas decimais. O backend usará
 
 ## Saldo atual e projeção
 
-O saldo atual de uma conta será o saldo inicial somado às receitas confirmadas, menos as despesas confirmadas, com os efeitos das transferências realizadas. O saldo geral será a soma dos saldos de todas as contas.
+O saldo atual de uma conta será o saldo inicial somado às receitas confirmadas, menos as despesas confirmadas, com os efeitos das transferências realizadas. O saldo geral será a soma dos saldos das contas visíveis no saldo geral.
 
 O saldo previsto acrescentará ao saldo atual as receitas pendentes e subtrairá as despesas pendentes até a data escolhida. Pendências atrasadas também entrarão nessa projeção. Um lançamento confirmado não poderá ser contado novamente como pendente.
 

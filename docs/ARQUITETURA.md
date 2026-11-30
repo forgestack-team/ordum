@@ -21,9 +21,11 @@ Java 21, Spring Boot 4.1.2 e Gradle (com Gradle Wrapper `./gradlew`), utilizando
 
 **Padrão de idioma:** Código-fonte e esquema do banco de dados em **inglês**; documentação em **português**.
 
-Entidades planejadas (`br.com.ordum.domain`): `Account` (Conta), `Category` (Categoria), `Transaction` (Lançamento), `Recurrence` (Recorrência) e `Transfer` (Transferência), além dos enums `TransactionType` (`INCOME`, `EXPENSE`) e `TransactionStatus` (`PENDING`, `CONFIRMED`). Datas financeiras serão representadas sem horário (`LocalDate` / `DATE`). Operações financeiras que alterem múltiplos registros deverão ser transacionais.
+Entidades da primeira versão funcional, Sprint 3 (`br.com.ordum.domain`): `Account` (Conta), `Category` (Categoria) e `Transaction` (Lançamento), além dos enums `AccountType` (`CHECKING`, `SAVINGS`, `CASH`), `TransactionType` (`INCOME`, `EXPENSE`), `TransactionStatus` (`PENDING`, `CONFIRMED`) e `PaymentMethod` (`CASH`, `PIX`, `CARD`). `Recurrence` (Recorrência) e `Transfer` (Transferência) ficam para uma etapa posterior, assim como investimentos. Os identificadores são **UUID versão 7**, o saldo atual é **calculado** a partir do saldo inicial e dos lançamentos confirmados (não é gravado), e toda tabela tem `created_at` e `updated_at`. Datas financeiras serão representadas sem horário (`LocalDate` / `DATE`). Operações financeiras que alterem múltiplos registros deverão ser transacionais.
 
-As migrações Flyway (`backend/src/main/resources/db/migration/`) definirão e evoluirão o esquema de forma **granular** (mantendo `V1__baseline.sql` com `users` e adicionando `V2__create_accounts_table.sql`, `V3__create_categories_table.sql`, `V4__create_transactions_table.sql`, etc.). O banco deverá aplicar chaves estrangeiras, precisão monetária (`NUMERIC(19,2)`) e unicidade das ocorrências recorrentes.
+O detalhamento de colunas, relacionamentos e classes está em [Modelagem de dados](MODELAGEM.md).
+
+As migrações Flyway (`backend/src/main/resources/db/migration/`) definirão e evoluirão o esquema de forma **granular** (mantendo `V1__baseline.sql` com a tabela `users`, criada apenas para validar o Flyway e sem relação com as demais, e adicionando `V2__create_accounts_table.sql`, `V3__create_categories_table.sql` e `V4__create_transactions_table.sql`). O banco deverá aplicar chaves estrangeiras e precisão monetária (`NUMERIC(19,2)`). A unicidade das ocorrências recorrentes será tratada junto com as recorrências.
 
 ## Frontend
 
