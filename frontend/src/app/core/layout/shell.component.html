@@ -1,7 +1,7 @@
 <div class="shell-layout">
   <app-sidebar class="shell-sidebar"></app-sidebar>
   <div class="shell-main">
-    <app-header class="shell-header"></app-header>
+    <app-header class="shell-header" [apiState]="apiState()"></app-header>
     <main class="shell-content">
       <router-outlet></router-outlet>
     </main>

@@ -18,7 +18,7 @@
       <!-- Card Saldo Atual -->
       <div class="card summary-card balance-card">
         <div class="card-icon-wrapper primary-soft">
-          <mat-icon>account_balance</mat-icon>
+          <mat-icon fontIcon="account_balance"></mat-icon>
         </div>
         <div class="card-content">
           <span class="card-label">Saldo Atual Consolidado</span>
@@ -90,7 +90,7 @@
           @for (acc of data.accounts; track acc.id) {
             <div class="account-item">
               <div class="account-badge" [style.background-color]="acc.color">
-                <mat-icon>credit_card</mat-icon>
+                <mat-icon fontIcon="credit_card"></mat-icon>
               </div>
               <div class="account-details">
                 <span class="account-name">{{ acc.name }}</span>
@@ -119,9 +119,9 @@
                 [class.tx-income]="tx.type === 'INCOME'"
                 [class.tx-expense]="tx.type === 'EXPENSE'"
               >
-                <mat-icon>
-                  {{ tx.type === 'INCOME' ? 'arrow_downward' : 'arrow_upward' }}
-                </mat-icon>
+                <mat-icon
+                  [fontIcon]="tx.type === 'INCOME' ? 'arrow_downward' : 'arrow_upward'"
+                ></mat-icon>
               </div>
 
               <div class="tx-info">

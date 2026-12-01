@@ -1,7 +1,7 @@
 <aside class="app-sidebar">
   <div class="brand">
     <div class="brand-logo">
-      <mat-icon class="brand-icon">account_balance</mat-icon>
+      <mat-icon class="brand-icon" fontIcon="account_balance"></mat-icon>
     </div>
     <div class="brand-info">
       <span class="brand-name">Ordum</span>
@@ -14,15 +14,22 @@
     <ul class="nav-list">
       @for (item of navItems; track item.route) {
         <li class="nav-item">
-          <a
-            [routerLink]="item.route"
-            routerLinkActive="active"
-            [routerLinkActiveOptions]="{ exact: item.route === '/' }"
-            class="nav-link"
-          >
-            <mat-icon class="nav-icon">{{ item.icon }}</mat-icon>
-            <span class="nav-text">{{ item.label }}</span>
-          </a>
+          @if (item.enabled) {
+            <a
+              [routerLink]="item.route"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+              class="nav-link"
+            >
+              <mat-icon class="nav-icon" [fontIcon]="item.icon"></mat-icon>
+              <span class="nav-text">{{ item.label }}</span>
+            </a>
+          } @else {
+            <span class="nav-link disabled" aria-disabled="true" title="Em breve">
+              <mat-icon class="nav-icon" [fontIcon]="item.icon"></mat-icon>
+              <span class="nav-text">{{ item.label }}</span>
+            </span>
+          }
         </li>
       }
     </ul>
@@ -32,10 +39,17 @@
     <ul class="nav-list">
       @for (item of bottomItems; track item.route) {
         <li class="nav-item">
-          <a [routerLink]="item.route" routerLinkActive="active" class="nav-link">
-            <mat-icon class="nav-icon">{{ item.icon }}</mat-icon>
-            <span class="nav-text">{{ item.label }}</span>
-          </a>
+          @if (item.enabled) {
+            <a [routerLink]="item.route" routerLinkActive="active" class="nav-link">
+              <mat-icon class="nav-icon" [fontIcon]="item.icon"></mat-icon>
+              <span class="nav-text">{{ item.label }}</span>
+            </a>
+          } @else {
+            <span class="nav-link disabled" aria-disabled="true" title="Em breve">
+              <mat-icon class="nav-icon" [fontIcon]="item.icon"></mat-icon>
+              <span class="nav-text">{{ item.label }}</span>
+            </span>
+          }
         </li>
       }
     </ul>
