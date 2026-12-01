@@ -70,7 +70,9 @@ Este documento organiza o backlog do MVP em épicos e histórias de usuário com
   - `make down`: encerra os containers e libera os recursos.
   - `make run-back`: executa o backend Spring Boot via Gradle Wrapper (`./gradlew bootRun`).
   - `make run-front`: instala dependências se necessário e inicia o servidor do Angular 22.
-  - `make test`: executa os testes do backend (`./gradlew test`).
+  - `make test-back`: executa os testes do backend (`./gradlew test`).
+  - `make test-front`: executa os testes do frontend (`npm test`).
+  - `make test-all`: executa os testes do backend e do frontend.
   - `make clean`: limpa builds locais e caches.
 - **Critérios de Aceite:**
   - Todos os comandos testados e funcionais em ambiente Linux/macOS.

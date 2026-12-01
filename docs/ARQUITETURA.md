@@ -31,7 +31,7 @@ Angular 22 com componentes standalone e formulários reativos. Telas de resumo, 
 
 ## Automação e Orquestração
 
-Makefile na raiz do projeto para padronização de comandos (`make up`, `make down`, `make run-back`, `make run-front`, `make test`, etc.), permitindo que qualquer desenvolvedor suba e gerencie o ambiente completo com facilidade.
+Makefile na raiz do projeto para padronização de comandos (`make up`, `make down`, `make run-back`, `make run-front`, `make test-all`, etc.), permitindo que qualquer desenvolvedor suba e gerencie o ambiente completo com facilidade.
 
 ## API REST planejada
 
