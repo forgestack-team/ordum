@@ -1,6 +1,6 @@
 <header class="app-header">
   <div class="search-container">
-    <mat-icon class="search-icon">search</mat-icon>
+    <mat-icon class="search-icon" fontIcon="search"></mat-icon>
     <input
       type="text"
       placeholder="Buscar lançamentos, contas ou categorias..."
@@ -10,9 +10,9 @@
 
   <div class="header-actions">
     <div class="period-selector">
-      <mat-icon class="calendar-icon">calendar_today</mat-icon>
+      <mat-icon class="calendar-icon" fontIcon="calendar_today"></mat-icon>
       <span class="period-text">{{ currentMonth }}</span>
-      <mat-icon class="dropdown-icon">expand_more</mat-icon>
+      <mat-icon class="dropdown-icon" fontIcon="expand_more"></mat-icon>
     </div>
 
     <div class="api-status-badge" [class]="'status-' + apiState()">
