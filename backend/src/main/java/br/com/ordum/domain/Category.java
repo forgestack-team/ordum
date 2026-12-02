@@ -4,7 +4,10 @@ import jakarta.persistence.Column;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 
+import org.hibernate.annotations.Generated;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -14,10 +17,14 @@ import java.util.UUID;
 /**
  * Representa a classificação de uma receita ou despesa.
  */
+
+@Entity
+@Table(name = "categories")
 public class Category {
 
-    // Chave primária da categoria; a geração será configurada depois.
+    // O banco gera o UUIDv7; o Hibernate recupera o identificador após a inserção.
     @Id
+    @Generated
     @Column(name = "id", nullable = false, updatable = false)
     private UUID id;
 
