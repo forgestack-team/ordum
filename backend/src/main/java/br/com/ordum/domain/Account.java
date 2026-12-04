@@ -1,0 +1,110 @@
+package br.com.ordum.domain;
+
+
+import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.Generated;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
+
+@Entity
+@Table(name = "accounts")
+public class Account {
+
+    @Id
+    @Generated
+    @Column(name = "id", nullable = false, updatable = false)
+    private UUID id;
+
+    @Column(name = "name", nullable = false, length = 100)
+    private String name;
+
+    @Column(name = "institution", nullable = false, length = 100)
+    private String institution;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "type", nullable = false, length = 20)
+    private AccountType type;
+
+    @Column(name = "initial_balance", nullable = false, precision = 19, scale = 2)
+    private BigDecimal initialBalance;
+
+    @Column(name = "visible_in_total", nullable = false)
+    private boolean visibleInTotal;
+
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private Instant createdAt;
+
+    @UpdateTimestamp
+    @Column(name = "updated_at", nullable = false)
+    private Instant updatedAt;
+
+    protected Account() {}
+
+    public Account(String name, String institution, AccountType type, BigDecimal initialBalance, boolean visibleInTotal ) {
+        this.name = requireText(name, "O nome da conta");
+        this.institution = requireText(institution, "A instituição da conta");
+
+        if (type == null) {
+            throw new IllegalArgumentException("O tipo da conta é obrigatório");
+        }
+
+        this.type = type;
+        BigDecimal balance = initialBalance == null ? BigDecimal.ZERO : initialBalance;
+
+        if (balance.stripTrailingZeros().scale() > 2) {
+            throw new IllegalArgumentException("O saldo inicial deve ter no máximo duas casas decimais");
+        }
+
+        this.initialBalance = balance.setScale(2);
+        this.visibleInTotal = visibleInTotal;
+
+
+    }
+
+    private static String requireText(String value, String field) {
+        if (value == null || value.isBlank()) {
+            throw new IllegalArgumentException(field + " é obrigatório");
+        }
+
+        if (value.length() > 100) {
+            throw  new IllegalArgumentException(field + " deve ter até 100 caracteres");
+        }
+
+        return value;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getInstitution() {
+        return institution;
+    }
+
+    public AccountType getType() {
+        return type;
+    }
+
+    public BigDecimal getInitialBalance() {
+        return initialBalance;
+    }
+
+    public boolean isVisibleInTotal() {return visibleInTotal;}
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public Instant getUpdatedAt() {
+        return updatedAt;
+    }
+}
