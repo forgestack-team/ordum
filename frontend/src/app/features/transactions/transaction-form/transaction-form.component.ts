@@ -33,6 +33,8 @@ export class TransactionFormComponent implements OnInit {
 
   protected readonly accounts = signal<Account[]>([]);
   protected readonly categories = signal<Category[]>([]);
+  protected readonly accountsError = signal<string | null>(null);
+  protected readonly categoriesError = signal<string | null>(null);
   protected readonly submitting = signal(false);
   protected readonly error = signal<string | null>(null);
 
@@ -71,14 +73,23 @@ export class TransactionFormComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    this.loadAccounts();
+    this.loadCategories();
+  }
+
+  protected loadAccounts(): void {
+    this.accountsError.set(null);
     this.accountsService.list().subscribe({
       next: (data) => this.accounts.set(data),
-      error: () => this.accounts.set([]),
+      error: () => this.accountsError.set('Não foi possível carregar as contas.'),
     });
+  }
 
+  protected loadCategories(): void {
+    this.categoriesError.set(null);
     this.categoriesService.list().subscribe({
       next: (data) => this.categories.set(data),
-      error: () => this.categories.set([]),
+      error: () => this.categoriesError.set('Não foi possível carregar as categorias.'),
     });
   }
 

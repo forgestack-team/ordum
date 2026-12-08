@@ -45,7 +45,12 @@
             <option [value]="account.id">{{ account.name }} ({{ account.institution }})</option>
           }
         </select>
-        @if (form.controls.accountId.touched && form.controls.accountId.invalid) {
+        @if (accountsError()) {
+          <span class="field-error">
+            {{ accountsError() }}
+            <button type="button" class="btn-link" (click)="loadAccounts()">Tentar novamente</button>
+          </span>
+        } @else if (form.controls.accountId.touched && form.controls.accountId.invalid) {
           <span class="field-error">Selecione a conta.</span>
         }
       </div>
@@ -58,7 +63,12 @@
             <option [value]="category.id">{{ category.name }}</option>
           }
         </select>
-        @if (form.controls.categoryId.touched && form.controls.categoryId.invalid) {
+        @if (categoriesError()) {
+          <span class="field-error">
+            {{ categoriesError() }}
+            <button type="button" class="btn-link" (click)="loadCategories()">Tentar novamente</button>
+          </span>
+        } @else if (form.controls.categoryId.touched && form.controls.categoryId.invalid) {
           <span class="field-error">Selecione a categoria.</span>
         }
       </div>
