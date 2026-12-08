@@ -88,7 +88,7 @@ Nos gráficos, usar os tons médios `#3FA87A` (receita) e `#E8758A` / `#D9536B` 
 
 ![Dashboard inicial](assets/design-system/dashboard-inicial.png)
 
-Conteúdo, alinhado ao [Escopo do MVP](ESCOPO.md) e ao [Backlog](BACKLOG.md):
+Conteúdo, alinhado às [Regras de negócio](REGRAS_DO_NEGOCIO.md):
 
 - **Menu lateral:** Visão geral, Lançamentos, Contas, Categorias, Transferências, Recorrências e Configurações.
 - **Barra superior:** busca de lançamentos e seletor de mês.
