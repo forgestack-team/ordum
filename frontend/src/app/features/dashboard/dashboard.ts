@@ -3,6 +3,7 @@ import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { ApiStatus } from './services/api-status';
 import { DashboardService } from './services/dashboard.service';
+import { DashboardMockService } from './services/dashboard-mock.service';
 import { DashboardSummary } from './models/dashboard-summary.model';
 
 export type ApiState = 'checking' | 'online' | 'offline';
@@ -22,6 +23,7 @@ const LABELS: Record<ApiState, string> = {
 export class Dashboard implements OnInit {
   private readonly apiStatusService = inject(ApiStatus);
   private readonly dashboardService = inject(DashboardService);
+  private readonly mockService = inject(DashboardMockService);
 
   protected readonly apiState = signal<ApiState>('checking');
   protected readonly label = computed(() => LABELS[this.apiState()]);
@@ -46,7 +48,10 @@ export class Dashboard implements OnInit {
         this.error.set(null);
       },
       error: () => {
-        this.error.set('Não foi possível carregar os dados do dashboard.');
+        this.error.set('Não foi possível carregar os dados da API. Exibindo dados de exemplo.');
+        this.mockService.getDashboardSummary().subscribe((data) => {
+          this.summary.set(data);
+        });
       },
     });
   }
