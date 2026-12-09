@@ -1,13 +1,14 @@
 CREATE TABLE accounts
 (
-    id               UUID           NOT NULL DEFAULT uuidv7(),
-    name             VARCHAR(100)   NOT NULL,
-    institution      VARCHAR(100)   NOT NULL,
-    type             VARCHAR(20)    NOT NULL,
-    initial_balance  NUMERIC(19, 2) NOT NULL DEFAULT 0.00,
-    visible_in_total BOOLEAN        NOT NULL DEFAULT TRUE,
-    created_at       TIMESTAMPTZ     NOT NULL DEFAULT now(),
-    updated_at       TIMESTAMPTZ     NOT NULL DEFAULT now(),
+    id                   UUID           NOT NULL DEFAULT uuidv7(),
+    name                 VARCHAR(100)   NOT NULL,
+    institution          VARCHAR(100)   NOT NULL,
+    type                 VARCHAR(20)    NOT NULL,
+    initial_balance      NUMERIC(19, 2) NOT NULL DEFAULT 0.00,
+    visible_in_dashboard BOOLEAN        NOT NULL DEFAULT TRUE,
+    reference_date       DATE           NOT NULL,
+    created_at           TIMESTAMPTZ    NOT NULL DEFAULT now(),
+    updated_at           TIMESTAMPTZ    NOT NULL DEFAULT now(),
 
     CONSTRAINT pk_accounts PRIMARY KEY (id),
 

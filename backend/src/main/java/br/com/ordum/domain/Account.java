@@ -8,6 +8,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
@@ -32,8 +33,11 @@ public class Account {
     @Column(name = "initial_balance", nullable = false, precision = 19, scale = 2)
     private BigDecimal initialBalance;
 
-    @Column(name = "visible_in_total", nullable = false)
-    private boolean visibleInTotal;
+    @Column(name = "visible_in_dashboard", nullable = false)
+    private boolean visibleInDashboard;
+
+    @Column(name = "reference_date", nullable = false)
+    private LocalDate referenceDate;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
@@ -45,7 +49,7 @@ public class Account {
 
     protected Account() {}
 
-    public Account(String name, String institution, AccountType type, BigDecimal initialBalance, boolean visibleInTotal ) {
+    public Account(String name, String institution, AccountType type, BigDecimal initialBalance, boolean visibleInDashboard, LocalDate referenceDate ) {
         this.name = requireText(name, "O nome da conta");
         this.institution = requireText(institution, "A instituição da conta");
 
@@ -60,8 +64,13 @@ public class Account {
             throw new IllegalArgumentException("O saldo inicial deve ter no máximo duas casas decimais");
         }
 
+        if (referenceDate == null) {
+            throw new IllegalArgumentException("A data de referência é obrigatória");
+        }
+
+        this.referenceDate = referenceDate;
         this.initialBalance = balance.setScale(2);
-        this.visibleInTotal = visibleInTotal;
+        this.visibleInDashboard = visibleInDashboard;
 
 
     }
@@ -98,7 +107,7 @@ public class Account {
         return initialBalance;
     }
 
-    public boolean isVisibleInTotal() {return visibleInTotal;}
+    public boolean isVisibleInDashboard() {return visibleInDashboard;}
 
     public Instant getCreatedAt() {
         return createdAt;
@@ -106,5 +115,9 @@ public class Account {
 
     public Instant getUpdatedAt() {
         return updatedAt;
+    }
+
+    public LocalDate getReferenceDate() {
+        return referenceDate;
     }
 }
