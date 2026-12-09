@@ -1,0 +1,62 @@
+<section class="page-container">
+  <header class="page-header">
+    <div>
+      <a routerLink="/accounts" class="back-link">
+        <mat-icon fontIcon="arrow_back"></mat-icon>
+        <span>Voltar para contas</span>
+      </a>
+      <h1 class="page-title">Nova conta</h1>
+      <p class="page-subtitle">Cadastre uma conta para acompanhar seu saldo e lançamentos.</p>
+    </div>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-card">
+    @if (error()) {
+      <div class="alert-error">{{ error() }}</div>
+    }
+
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="name">Nome da conta</label>
+        <input id="name" type="text" formControlName="name" placeholder="Ex.: Conta Principal" />
+        @if (form.controls.name.touched && form.controls.name.invalid) {
+          <span class="field-error">Informe o nome da conta.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="institution">Instituição</label>
+        <input id="institution" type="text" formControlName="institution" placeholder="Ex.: Nubank, Itaú" />
+        @if (form.controls.institution.touched && form.controls.institution.invalid) {
+          <span class="field-error">Informe a instituição.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="type">Tipo</label>
+        <select id="type" formControlName="type">
+          @for (item of accountTypes; track item.value) {
+            <option [value]="item.value">{{ item.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="initialBalance">Saldo inicial (R$)</label>
+        <input id="initialBalance" type="number" step="0.01" formControlName="initialBalance" />
+      </div>
+    </div>
+
+    <label class="checkbox-field">
+      <input type="checkbox" formControlName="includeInTotalBalance" />
+      <span>Exibir no saldo geral</span>
+    </label>
+
+    <div class="form-actions">
+      <a routerLink="/accounts" class="btn-secondary">Cancelar</a>
+      <button type="submit" class="btn-primary" [disabled]="submitting()">
+        {{ submitting() ? 'Salvando...' : 'Criar conta' }}
+      </button>
+    </div>
+  </form>
+</section>

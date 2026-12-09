@@ -31,6 +31,8 @@ describe('Dashboard Component', () => {
 
     const req = httpTesting.expectOne('/api/v1/ping');
     req.flush('pong');
+    const summaryReq = httpTesting.expectOne('/api/dashboard/summary');
+    summaryReq.flush(null);
 
     fixture.detectChanges();
 
@@ -44,6 +46,8 @@ describe('Dashboard Component', () => {
 
     const req = httpTesting.expectOne('/api/v1/ping');
     req.flush('', { status: 500, statusText: 'Erro' });
+    const summaryReq = httpTesting.expectOne('/api/dashboard/summary');
+    summaryReq.flush('', { status: 500, statusText: 'Erro' });
 
     fixture.detectChanges();
 
