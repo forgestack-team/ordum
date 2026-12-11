@@ -1,0 +1,111 @@
+<section class="page-container">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Lançamentos</h1>
+      <p class="page-subtitle">Consulte e filtre suas movimentações por conta, período, tipo e status.</p>
+    </div>
+    <a routerLink="/transactions/new" class="btn-primary">
+      <mat-icon fontIcon="add"></mat-icon>
+      <span>Novo lançamento</span>
+    </a>
+  </header>
+
+  <form [formGroup]="filtersForm" (ngSubmit)="loadTransactions()" class="filters-card">
+    <div class="filters-grid">
+      <div class="filter-field">
+        <label for="filter-account">Conta</label>
+        <select id="filter-account" formControlName="accountId">
+          <option value="">Todas as contas</option>
+          @for (account of accounts(); track account.id) {
+            <option [value]="account.id">{{ account.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="filter-start">Data inicial</label>
+        <input id="filter-start" type="date" formControlName="startDate" />
+      </div>
+
+      <div class="filter-field">
+        <label for="filter-end">Data final</label>
+        <input id="filter-end" type="date" formControlName="endDate" />
+      </div>
+
+      <div class="filter-field">
+        <label for="filter-type">Tipo</label>
+        <select id="filter-type" formControlName="type">
+          <option value="">Todos</option>
+          <option value="INCOME">Receita</option>
+          <option value="EXPENSE">Despesa</option>
+          <option value="TRANSFER">Transferência</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="filter-status">Status</label>
+        <select id="filter-status" formControlName="status">
+          <option value="">Todos</option>
+          <option value="CONFIRMED">Confirmado</option>
+          <option value="PENDING">Pendente</option>
+          <option value="OVERDUE">Atrasado</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filters-actions">
+      <button type="button" class="btn-secondary" (click)="clearFilters()">Limpar</button>
+      <button type="submit" class="btn-primary">Filtrar</button>
+    </div>
+  </form>
+
+  @if (loading()) {
+    <div class="state-card">Carregando lançamentos...</div>
+  } @else if (error()) {
+    <div class="state-card error">{{ error() }}</div>
+  } @else if (transactions().length === 0) {
+    <div class="state-card">
+      <p>Nenhum lançamento encontrado para os filtros selecionados.</p>
+    </div>
+  } @else {
+    <div class="table-card">
+      <table class="transactions-table">
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Descrição</th>
+            <th>Conta</th>
+            <th>Categoria</th>
+            <th>Tipo</th>
+            <th>Status</th>
+            <th>Meio</th>
+            <th class="amount-col">Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (tx of transactions(); track tx.id) {
+            <tr>
+              <td>{{ tx.date | date: 'dd/MM/yyyy' }}</td>
+              <td>
+                <div class="tx-description">{{ tx.description }}</div>
+                <div class="tx-counterparty">{{ tx.counterparty }}</div>
+              </td>
+              <td>{{ tx.accountName }}</td>
+              <td>{{ tx.categoryName }}</td>
+              <td>{{ typeLabels[tx.type] }}</td>
+              <td>
+                <span class="status-badge" [attr.data-status]="tx.status">
+                  {{ statusLabels[tx.status] }}
+                </span>
+              </td>
+              <td>{{ paymentLabels[tx.paymentMethod] }}</td>
+              <td class="amount-col" [class.income]="tx.type === 'INCOME'" [class.expense]="tx.type === 'EXPENSE'">
+                {{ tx.amount | currency: 'BRL' }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

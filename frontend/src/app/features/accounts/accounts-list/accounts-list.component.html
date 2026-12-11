@@ -1,0 +1,45 @@
+<section class="page-container">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Contas disponíveis</h1>
+      <p class="page-subtitle">Acompanhe suas contas por tipo, instituição e saldo atual.</p>
+    </div>
+    <a routerLink="/accounts/new" class="btn-primary">
+      <mat-icon fontIcon="add"></mat-icon>
+      <span>Nova conta</span>
+    </a>
+  </header>
+
+  @if (loading()) {
+    <div class="state-card">Carregando contas...</div>
+  } @else if (error()) {
+    <div class="state-card error">{{ error() }}</div>
+  } @else if (accounts().length === 0) {
+    <div class="state-card">
+      <p>Nenhuma conta cadastrada ainda.</p>
+      <a routerLink="/accounts/new" class="btn-primary">Cadastrar primeira conta</a>
+    </div>
+  } @else {
+    <div class="accounts-grid">
+      @for (account of accounts(); track account.id) {
+        <article class="account-card">
+          <div class="account-card-header">
+            <span class="account-type-badge">{{ typeLabels[account.type] }}</span>
+            @if (!account.visibleInDashboard) {
+              <span class="visibility-badge" title="Oculta do saldo geral">
+                <mat-icon fontIcon="visibility_off"></mat-icon>
+                Oculta
+              </span>
+            }
+          </div>
+          <h2 class="account-name">{{ account.name }}</h2>
+          <p class="account-institution">{{ account.institution }}</p>
+          <div class="account-balance">
+            <span class="balance-label">Saldo atual</span>
+            <strong class="balance-value">{{ account.balance | currency: 'BRL' }}</strong>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>
