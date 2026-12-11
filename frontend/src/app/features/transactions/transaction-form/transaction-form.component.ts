@@ -16,7 +16,6 @@ import {
 import { AccountsService } from '../../../core/services/accounts.service';
 import { CategoriesService } from '../../../core/services/categories.service';
 import { TransactionsService } from '../../../core/services/transactions.service';
-import { generateUuidV7 } from '../../../core/utils/uuid';
 
 @Component({
   selector: 'app-transaction-form',
@@ -41,13 +40,11 @@ export class TransactionFormComponent implements OnInit {
   protected readonly transactionTypes: { value: TransactionType; label: string }[] = [
     { value: 'EXPENSE', label: TRANSACTION_TYPE_LABELS.EXPENSE },
     { value: 'INCOME', label: TRANSACTION_TYPE_LABELS.INCOME },
-    { value: 'TRANSFER', label: TRANSACTION_TYPE_LABELS.TRANSFER },
   ];
 
   protected readonly transactionStatuses: { value: TransactionStatus; label: string }[] = [
     { value: 'CONFIRMED', label: TRANSACTION_STATUS_LABELS.CONFIRMED },
     { value: 'PENDING', label: TRANSACTION_STATUS_LABELS.PENDING },
-    { value: 'OVERDUE', label: TRANSACTION_STATUS_LABELS.OVERDUE },
   ];
 
   protected readonly paymentMethods: { value: PaymentMethod; label: string }[] = [
@@ -61,7 +58,7 @@ export class TransactionFormComponent implements OnInit {
   ];
 
   protected readonly form = this.fb.nonNullable.group({
-    description: ['', [Validators.required, Validators.maxLength(150)]],
+    description: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(150)]],
     amount: [0, [Validators.required, Validators.min(0.01)]],
     date: [new Date().toISOString().slice(0, 10), [Validators.required]],
     accountId: ['', [Validators.required]],
@@ -69,7 +66,7 @@ export class TransactionFormComponent implements OnInit {
     type: ['EXPENSE' as TransactionType, [Validators.required]],
     status: ['CONFIRMED' as TransactionStatus, [Validators.required]],
     paymentMethod: ['PIX' as PaymentMethod, [Validators.required]],
-    counterparty: ['', [Validators.required, Validators.maxLength(120)]],
+    counterparty: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(120)]],
   });
 
   ngOnInit(): void {
@@ -102,9 +99,11 @@ export class TransactionFormComponent implements OnInit {
     this.submitting.set(true);
     this.error.set(null);
 
+    const raw = this.form.getRawValue();
     const payload = {
-      id: generateUuidV7(),
-      ...this.form.getRawValue(),
+      ...raw,
+      description: raw.description.trim(),
+      counterparty: raw.counterparty.trim(),
     };
 
     this.transactionsService.create(payload).subscribe({

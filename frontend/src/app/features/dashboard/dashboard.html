@@ -12,6 +12,13 @@
     </div>
   </div>
 
+  @if (error()) {
+    <div class="alert-warning" role="alert">
+      <mat-icon fontIcon="warning"></mat-icon>
+      <span>{{ error() }}</span>
+    </div>
+  }
+
   @if (summary(); as data) {
     <!-- 1. CARDS DE RESUMO (Saldos e Projeções) -->
     <div class="summary-cards-grid">

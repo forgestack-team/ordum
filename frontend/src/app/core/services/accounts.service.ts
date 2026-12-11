@@ -6,7 +6,7 @@ import { Account, CreateAccountRequest } from '../models/account.model';
 @Injectable({ providedIn: 'root' })
 export class AccountsService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = '/api/accounts';
+  private readonly baseUrl = '/api/v1/accounts';
 
   list(): Observable<Account[]> {
     return this.http.get<Account[]>(this.baseUrl);

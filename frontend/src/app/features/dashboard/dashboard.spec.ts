@@ -31,7 +31,7 @@ describe('Dashboard Component', () => {
 
     const req = httpTesting.expectOne('/api/v1/ping');
     req.flush('pong');
-    const summaryReq = httpTesting.expectOne('/api/dashboard/summary');
+    const summaryReq = httpTesting.expectOne('/api/v1/dashboard/summary');
     summaryReq.flush(null);
 
     fixture.detectChanges();
@@ -46,12 +46,28 @@ describe('Dashboard Component', () => {
 
     const req = httpTesting.expectOne('/api/v1/ping');
     req.flush('', { status: 500, statusText: 'Erro' });
-    const summaryReq = httpTesting.expectOne('/api/dashboard/summary');
+    const summaryReq = httpTesting.expectOne('/api/v1/dashboard/summary');
     summaryReq.flush('', { status: 500, statusText: 'Erro' });
 
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('.status-offline')?.textContent?.trim()).toContain('Offline');
+  });
+
+  it('should display a warning banner when summary query fails', () => {
+    fixture = TestBed.createComponent(Dashboard);
+    fixture.detectChanges();
+
+    const req = httpTesting.expectOne('/api/v1/ping');
+    req.flush('pong');
+    const summaryReq = httpTesting.expectOne('/api/v1/dashboard/summary');
+    summaryReq.flush('', { status: 500, statusText: 'Erro' });
+
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const warning = compiled.querySelector('.alert-warning');
+    expect(warning?.textContent).toContain('dados de exemplo');
   });
 });
