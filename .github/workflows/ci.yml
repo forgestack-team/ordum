@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Testes do backend
+    runs-on: ubuntu-latest
+    services:
+      database:
+        image: postgres:18
+        env:
+          POSTGRES_DB: ordum_db
+          POSTGRES_USER: ordum_user
+          POSTGRES_PASSWORD: password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ordum_user -d ordum_db"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Mesmos valores de exemplo de infra/.env.example; banco descartável.
+      POSTGRES_DB: ordum_db
+      POSTGRES_USER: ordum_user
+      POSTGRES_PASSWORD: password
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: ./gradlew test
+        working-directory: backend
+
+  frontend:
+    name: Testes do frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test -- --watch=false
+      - run: npm run build
