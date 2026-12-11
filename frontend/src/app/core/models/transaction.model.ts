@@ -26,7 +26,6 @@ export interface Transaction {
 }
 
 export interface CreateTransactionRequest {
-  id: string; // UUIDv7
   description: string;
   amount: number;
   date: string;

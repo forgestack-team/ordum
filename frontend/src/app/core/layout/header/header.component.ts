@@ -10,5 +10,11 @@ import { ApiState } from '../../../features/dashboard/dashboard';
 })
 export class HeaderComponent {
   readonly apiState = input<ApiState>('checking');
-  readonly currentMonth = 'Novembro de 2026';
+  readonly currentMonth = (() => {
+    const formatted = new Intl.DateTimeFormat('pt-BR', {
+      month: 'long',
+      year: 'numeric',
+    }).format(new Date());
+    return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+  })();
 }

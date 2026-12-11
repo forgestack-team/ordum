@@ -23,16 +23,16 @@ export class AccountFormComponent {
   protected readonly accountTypes: { value: AccountType; label: string }[] = [
     { value: 'CHECKING', label: ACCOUNT_TYPE_LABELS.CHECKING },
     { value: 'SAVINGS', label: ACCOUNT_TYPE_LABELS.SAVINGS },
-    { value: 'INVESTMENT', label: ACCOUNT_TYPE_LABELS.INVESTMENT },
     { value: 'CASH', label: ACCOUNT_TYPE_LABELS.CASH },
   ];
 
   protected readonly form = this.fb.nonNullable.group({
-    name: ['', [Validators.required, Validators.maxLength(100)]],
-    institution: ['', [Validators.required, Validators.maxLength(100)]],
+    name: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(100)]],
+    institution: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(100)]],
     type: ['CHECKING' as AccountType, [Validators.required]],
     initialBalance: [0, [Validators.required]],
-    includeInTotalBalance: [true],
+    referenceDate: [new Date().toISOString().slice(0, 10), [Validators.required]],
+    visibleInDashboard: [true],
   });
 
   onSubmit(): void {
@@ -44,7 +44,14 @@ export class AccountFormComponent {
     this.submitting.set(true);
     this.error.set(null);
 
-    this.accountsService.create(this.form.getRawValue()).subscribe({
+    const raw = this.form.getRawValue();
+    const payload = {
+      ...raw,
+      name: raw.name.trim(),
+      institution: raw.institution.trim(),
+    };
+
+    this.accountsService.create(payload).subscribe({
       next: () => {
         this.router.navigate(['/accounts']);
       },

@@ -1,4 +1,4 @@
-export type AccountType = 'CHECKING' | 'SAVINGS' | 'INVESTMENT' | 'CASH';
+export type AccountType = 'CHECKING' | 'SAVINGS' | 'CASH';
 
 export interface Account {
   id: string;
@@ -6,7 +6,8 @@ export interface Account {
   type: AccountType;
   balance: number;
   institution: string;
-  includeInTotalBalance: boolean;
+  referenceDate?: string;
+  visibleInDashboard: boolean;
   color?: string;
 }
 
@@ -15,12 +16,12 @@ export interface CreateAccountRequest {
   institution: string;
   type: AccountType;
   initialBalance: number;
-  includeInTotalBalance: boolean;
+  referenceDate: string;
+  visibleInDashboard: boolean;
 }
 
 export const ACCOUNT_TYPE_LABELS: Record<AccountType, string> = {
   CHECKING: 'Conta Corrente',
   SAVINGS: 'Poupança',
-  INVESTMENT: 'Investimento',
   CASH: 'Dinheiro',
 };

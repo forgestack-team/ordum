@@ -10,7 +10,7 @@ import {
 @Injectable({ providedIn: 'root' })
 export class TransactionsService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = '/api/transactions';
+  private readonly baseUrl = '/api/v1/transactions';
 
   list(filters?: TransactionFilters): Observable<Transaction[]> {
     let params = new HttpParams();
