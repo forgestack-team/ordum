@@ -8,8 +8,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Regras da conta verificadas só em memória, sem Spring e sem banco.
@@ -95,6 +94,40 @@ class AccountTest {
     @Test
     void recusaSaldoComMaisDeDuasCasas() {
         assertThrows(IllegalArgumentException.class, () -> comSaldo(new BigDecimal("10.001")));
+    }
+
+    @Test
+    void atualizaOsDados() {
+        var conta = conta("Principal", "Nubank");
+        var novaData = LocalDate.of(2026,11,1);
+
+        conta.update("Reserva", "Itau", AccountType.SAVINGS, new BigDecimal("99.90"), false, novaData);
+
+        assertEquals("Reserva", conta.getName());
+        assertEquals("Itau", conta.getInstitution());
+        assertEquals(AccountType.SAVINGS, conta.getType());
+        assertEquals(new BigDecimal("99.90"), conta.getInitialBalance());
+        assertFalse(conta.isVisibleInDashboard());
+        assertEquals(novaData, conta.getReferenceDate());
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = "  ")
+    void atualizacaoRecusaNomeEmBranco(String nome) {
+        var conta = conta("Principal", "Nubank");
+
+        assertThrows(IllegalArgumentException.class, () -> conta.update(nome, "Nubank", AccountType.CHECKING, BigDecimal.ZERO, true, DATA));
+    }
+
+    @Test
+    void atualizacaoInvalidaNaoAlteraNada(){
+        var conta = conta("Principal", "Nubank");
+
+        assertThrows(IllegalArgumentException.class, () -> conta.update("Outro nome", "Nubank", null, BigDecimal.ZERO, true, DATA));
+
+        assertEquals("Principal", conta.getName());
+        assertEquals("Nubank", conta.getInstitution());
     }
 
     private static Account conta(String nome, String instituicao) {

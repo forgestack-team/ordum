@@ -50,16 +50,22 @@ public class Account {
     protected Account() {}
 
     public Account(String name, String institution, AccountType type, BigDecimal initialBalance, boolean visibleInDashboard, LocalDate referenceDate ) {
-        this.name = requireText(name, "O nome da conta");
-        this.institution = requireText(institution, "A instituição da conta");
+        apply(name, institution, type, initialBalance, visibleInDashboard, referenceDate);
+    }
+
+    public void update(String name, String institution, AccountType type, BigDecimal initialBalance, boolean visibleInDashboard, LocalDate referenceDate ) {
+        apply(name, institution, type, initialBalance, visibleInDashboard, referenceDate);
+    }
+
+    private void apply(String name, String institution, AccountType type, BigDecimal initialBalance, boolean visibleInDashboard, LocalDate referenceDate) {
+        String validName = requireText(name, "O nome da conta");
+        String validInstitution = requireText(institution, "A instituição da conta");
 
         if (type == null) {
             throw new IllegalArgumentException("O tipo da conta é obrigatório");
         }
 
-        this.type = type;
         BigDecimal balance = initialBalance == null ? BigDecimal.ZERO : initialBalance;
-
         if (balance.stripTrailingZeros().scale() > 2) {
             throw new IllegalArgumentException("O saldo inicial deve ter no máximo duas casas decimais");
         }
@@ -68,11 +74,12 @@ public class Account {
             throw new IllegalArgumentException("A data de referência é obrigatória");
         }
 
-        this.referenceDate = referenceDate;
+        this.name = validName;
+        this.institution = validInstitution;
+        this.type = type;
         this.initialBalance = balance.setScale(2);
         this.visibleInDashboard = visibleInDashboard;
-
-
+        this.referenceDate = referenceDate;
     }
 
     private static String requireText(String value, String field) {
