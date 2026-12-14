@@ -33,6 +33,12 @@ dependencies {
 	testCompileOnly 'org.projectlombok:lombok'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	testAnnotationProcessor 'org.projectlombok:lombok'
+
+	// Integra os containers de teste ao contexto do Spring Boot.
+	testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+
+	// Disponibiliza PostgreSQL temporário para os testes de integração.
+	testImplementation 'org.testcontainers:testcontainers-postgresql'
 }
 
 tasks.named('test') {
