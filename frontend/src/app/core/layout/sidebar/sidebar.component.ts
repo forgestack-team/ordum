@@ -20,7 +20,7 @@ export class SidebarComponent {
     { label: 'Visão geral', icon: 'grid_view', route: '/', enabled: true },
     { label: 'Lançamentos', icon: 'receipt_long', route: '/transactions', enabled: true },
     { label: 'Contas', icon: 'account_balance_wallet', route: '/accounts', enabled: true },
-    { label: 'Categorias', icon: 'category', route: '/categories', enabled: false },
+    { label: 'Categorias', icon: 'category', route: '/categories', enabled: true },
     { label: 'Transferências', icon: 'swap_horiz', route: '/transfers', enabled: false },
     { label: 'Recorrências', icon: 'autorenew', route: '/recurrings', enabled: false },
   ];
