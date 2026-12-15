@@ -1,14 +1,25 @@
-import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Category } from '../models/category.model';
 
-@Injectable({ providedIn: 'root' })
+import { Category, CategoryRequest } from '../models/category.model';
+import { Api } from './api';
+
+@Injectable({
+  providedIn: 'root',
+})
 export class CategoriesService {
-  private readonly http = inject(HttpClient);
-  private readonly baseUrl = '/api/v1/categories';
+  private readonly api = inject(Api);
 
+  // O serviço Api acrescenta /api antes deste caminho.
+  private readonly endpoint = '/v1/categories';
+
+  // Consulta as categorias persistidas no banco.
   list(): Observable<Category[]> {
-    return this.http.get<Category[]>(this.baseUrl);
+    return this.api.get<Category[]>(this.endpoint);
+  }
+
+  // Envia nome e tipo; o banco gera o identificador.
+  create(request: CategoryRequest): Observable<Category> {
+    return this.api.post<Category>(this.endpoint, request);
   }
 }
