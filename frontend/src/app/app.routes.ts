@@ -41,6 +41,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'accounts/:id/edit',
+        loadComponent: () =>
+          import('./features/accounts/account-form/account-form.component').then(
+            (m) => m.AccountFormComponent,
+          ),
+      },
+      {
         path: 'transactions',
         loadComponent: () =>
           import('./features/transactions/transactions-list/transactions-list.component').then(

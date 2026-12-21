@@ -15,4 +15,8 @@ export class AccountsService {
   create(payload: CreateAccountRequest): Observable<Account> {
     return this.http.post<Account>(this.baseUrl, payload);
   }
+
+  update(payload: CreateAccountRequest, id: string): Observable<Account> {
+    return this.http.put<Account>(`${this.baseUrl}/${id}`, payload);
+  }
 }

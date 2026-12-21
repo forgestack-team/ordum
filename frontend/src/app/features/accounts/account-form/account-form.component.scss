@@ -72,6 +72,16 @@
   background: #ffffff;
 }
 
+.form-field input:disabled {
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+.field-hint {
+  font-size: 0.8125rem;
+  color: var(--text-secondary, #64748b);
+}
+
 .field-error {
   font-size: 0.75rem;
   color: #b91c1c;

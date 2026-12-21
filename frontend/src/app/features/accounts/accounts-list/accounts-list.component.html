@@ -31,6 +31,14 @@
                 Oculta
               </span>
             }
+
+            <a
+              class="account-edit-link"
+              [routerLink]="['/accounts', account.id, 'edit']"
+              [attr.aria-label]="'Editar conta' + account.name"
+            >
+              <mat-icon fontIcon="settings" aria-hidden="true"></mat-icon>
+            </a>
           </div>
           <h2 class="account-name">{{ account.name }}</h2>
           <p class="account-institution">{{ account.institution }}</p>

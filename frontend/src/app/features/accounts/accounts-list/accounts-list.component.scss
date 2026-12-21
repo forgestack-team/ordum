@@ -74,6 +74,32 @@
   gap: 0.5rem;
 }
 
+.account-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.account-edit-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  color: var(--text-secondary, #64748b);
+  text-decoration: none;
+}
+
+.account-edit-link:hover {
+  background: #f1f5f9;
+}
+
+.account-edit-link:focus-visible {
+  outline: 2px solid var(--primary-color, #0f766e);
+  outline-offset: 2px;
+}
+
 .account-type-badge {
   font-size: 0.75rem;
   font-weight: 600;
