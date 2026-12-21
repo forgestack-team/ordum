@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/accounts")
@@ -30,5 +31,8 @@ public class AccountController {
         return accountService.findAll();
     }
 
-
+    @PutMapping("/{id}")
+    public AccountResponse update (@PathVariable UUID id, @Valid @RequestBody AccountRequest request) {
+        return accountService.update(id, request);
+    }
 }
