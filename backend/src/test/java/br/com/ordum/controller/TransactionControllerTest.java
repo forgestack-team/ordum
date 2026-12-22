@@ -233,4 +233,22 @@ class TransactionControllerTest {
                         .content(payload(account.getId(), incomeCategory.getId(), "2026-01-15")))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void shouldRejectAccountChangeThatInvalidatesEffectiveDate() throws Exception {
+        String id = createTransaction();
+        mockMvc.perform(patch("/api/v1/transactions/{id}/confirm", id)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"effectiveDate\": \"2026-01-16\"}"))
+                .andExpect(status().isOk());
+
+        Account newer = accountRepository.save(new Account("Nova", "Banco",
+                br.com.ordum.domain.AccountType.CHECKING, BigDecimal.ZERO, true,
+                LocalDate.of(2026, 2, 1)));
+
+        mockMvc.perform(put("/api/v1/transactions/{id}", id)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(payload(newer.getId(), expenseCategory.getId(), "2026-02-10")))
+                .andExpect(status().isBadRequest());
+    }
 }
