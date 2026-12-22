@@ -2,7 +2,9 @@ package br.com.ordum.domain;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.Generated;
-import org.hibernate.generator.EventType;
+//import org.hibernate.generator.EventType;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -17,8 +19,8 @@ import java.util.UUID;
 public class Transaction {
 
     @Id
-    @Generated(event = EventType.INSERT)
-    @Column(name = "id", nullable = false, updatable = false, insertable = false)
+    @Generated()
+    @Column(name = "id", nullable = false, updatable = false)
     private UUID id;
 
     @Column(name = "description", nullable = false, length = 255)
@@ -57,9 +59,11 @@ public class Transaction {
     private Category category;
 
     @Column(name = "created_at", nullable = false, updatable = false)
+    @CreationTimestamp
     private Instant createdAt;
 
     @Column(name = "updated_at", nullable = false)
+    @UpdateTimestamp
     private Instant updatedAt;
 
     protected Transaction() {
@@ -103,20 +107,20 @@ public class Transaction {
         this.category = category;
     }
 
-    @PrePersist
-    protected void onCreate() {
-        Instant now = Instant.now();
-        this.createdAt = now;
-        this.updatedAt = now;
-        if (this.status == null) {
-            this.status = TransactionStatus.PENDING;
-        }
-    }
+    // @PrePersist
+    // protected void onCreate() {
+    //     Instant now = Instant.now();
+    //     this.createdAt = now;
+    //     this.updatedAt = now;
+    //     if (this.status == null) {
+    //         this.status = TransactionStatus.PENDING;
+    //     }
+    // }
 
-    @PreUpdate
-    protected void onUpdate() {
-        this.updatedAt = Instant.now();
-    }
+    // @PreUpdate
+    // protected void onUpdate() {
+    //     this.updatedAt = Instant.now();
+    // }
 
     public void confirm(LocalDate effectiveDate) {
         this.status = TransactionStatus.CONFIRMED;
