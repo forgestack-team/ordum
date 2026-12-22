@@ -107,6 +107,10 @@ public class TransactionService {
         Category category = findCategoryOrThrow(request.categoryId());
         validateDateNotBeforeAccountReference(request.expectedDate(), account);
 
+        if (transaction.getStatus() == TransactionStatus.CONFIRMED) {
+            validateDateNotBeforeAccountReference(transaction.getEffectiveDate(), account);
+        }
+
                transaction.update(
                 request.description().trim(),
                 request.amount(),
