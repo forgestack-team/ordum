@@ -2,7 +2,7 @@ package br.com.ordum.domain;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.Generated;
-//import org.hibernate.generator.EventType;
+
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -107,24 +107,14 @@ public class Transaction {
         this.category = category;
     }
 
-    // @PrePersist
-    // protected void onCreate() {
-    //     Instant now = Instant.now();
-    //     this.createdAt = now;
-    //     this.updatedAt = now;
-    //     if (this.status == null) {
-    //         this.status = TransactionStatus.PENDING;
-    //     }
-    // }
-
-    // @PreUpdate
-    // protected void onUpdate() {
-    //     this.updatedAt = Instant.now();
-    // }
+   
 
     public void confirm(LocalDate effectiveDate) {
+        if (effectiveDate == null) {
+            throw new IllegalArgumentException("A data efetiva é obrigatória.");
+        }
         this.status = TransactionStatus.CONFIRMED;
-        this.effectiveDate = effectiveDate != null ? effectiveDate : LocalDate.now();
+        this.effectiveDate = effectiveDate;
     }
 
     public void undoConfirmation() {
@@ -140,25 +130,19 @@ public class Transaction {
         return description;
     }
 
-    // public void setDescription(String description) {
-    //     this.description = description;
-    // }
+  
 
     public BigDecimal getAmount() {
         return amount;
     }
 
-    // public void setAmount(BigDecimal amount) {
-    //     this.amount = amount;
-    // }
+  
 
     public TransactionType getType() {
         return type;
     }
 
-    // public void setType(TransactionType type) {
-    //     this.type = type;
-    // }
+   
 
     public TransactionStatus getStatus() {
         return status;
@@ -168,9 +152,7 @@ public class Transaction {
         return expectedDate;
     }
 
-    // public void setExpectedDate(LocalDate expectedDate) {
-    //     this.expectedDate = expectedDate;
-    // }
+   
 
     public LocalDate getEffectiveDate() {
         return effectiveDate;
@@ -180,33 +162,25 @@ public class Transaction {
         return paymentMethod;
     }
 
-    // public void setPaymentMethod(PaymentMethod paymentMethod) {
-    //     this.paymentMethod = paymentMethod;
-    // }
+   
 
     public String getCounterparty() {
         return counterparty;
     }
 
-    // public void setCounterparty(String counterparty) {
-    //     this.counterparty = counterparty;
-    // }
+  
 
     public Account getAccount() {
         return account;
     }
 
-    // public void setAccount(Account account) {
-    //     this.account = account;
-    // }
+  
 
     public Category getCategory() {
         return category;
     }
 
-    // public void setCategory(Category category) {
-    //     this.category = category;
-    // }
+  
 
     public Instant getCreatedAt() {
         return createdAt;

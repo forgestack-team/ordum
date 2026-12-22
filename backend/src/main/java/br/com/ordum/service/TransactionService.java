@@ -130,7 +130,7 @@ public class TransactionService {
 
         validateCategoryType(category, request.type());
 
-        Transaction saved = transactionRepository.save(transaction);
+        Transaction saved = transactionRepository.saveAndFlush(transaction);
         return TransactionResponse.from(saved);
     }
 

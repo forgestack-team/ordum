@@ -38,7 +38,7 @@ class TransactionTest {
         assertThat(transaction.getStatus()).isEqualTo(TransactionStatus.PENDING);
         assertThat(transaction.getEffectiveDate()).isNull();
     }
-        @Test
+    @Test
     void shouldRejectInvalidData() {
         assertThatThrownBy(() -> new Transaction(
                 "Mercado", BigDecimal.ZERO, TransactionType.EXPENSE,
