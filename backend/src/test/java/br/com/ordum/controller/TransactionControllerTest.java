@@ -184,4 +184,22 @@ class TransactionControllerTest {
                         .content(payload))
                 .andExpect(status().isBadRequest());
     }
+    @Test
+    void shouldRejectAmountWithMoreThanTwoDecimals() throws Exception {
+        String payload = """
+                {
+                  "description": "Valor inválido",
+                  "amount": 0.001,
+                  "type": "EXPENSE",
+                  "accountId": "%s",
+                  "categoryId": "%s",
+                  "expectedDate": "2026-01-15"
+                }
+                """.formatted(account.getId(), expenseCategory.getId());
+
+        mockMvc.perform(post("/api/v1/transactions")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(payload))
+                .andExpect(status().isBadRequest());
+    }
 }

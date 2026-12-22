@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
-
+import jakarta.validation.constraints.Digits;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
@@ -21,6 +21,7 @@ public record TransactionRequest(
 
         @NotNull(message = "O valor é obrigatório.")
         @Positive(message = "O valor deve ser positivo.")
+        @Digits(integer = 17, fraction = 2, message = "O valor deve ter no máximo duas casas decimais.")
         BigDecimal amount,
 
         @NotNull(message = "O tipo do lançamento é obrigatório.")
