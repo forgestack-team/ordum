@@ -20,6 +20,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import java.time.Clock;
+
 /**
  * Regras de negócio para cadastro, consulta, edição, exclusão e confirmação de lançamentos.
  */
@@ -29,15 +31,19 @@ public class TransactionService {
     private final TransactionRepository transactionRepository;
     private final AccountRepository accountRepository;
     private final CategoryRepository categoryRepository;
+    private final Clock clock;
 
     public TransactionService(
             TransactionRepository transactionRepository,
             AccountRepository accountRepository,
-            CategoryRepository categoryRepository
+            CategoryRepository categoryRepository,
+            Clock clock
+
     ) {
         this.transactionRepository = transactionRepository;
         this.accountRepository = accountRepository;
         this.categoryRepository = categoryRepository;
+        this.clock = clock;
     }
 
     @Transactional
@@ -144,7 +150,7 @@ public class TransactionService {
 
         LocalDate effectiveDate = request != null && request.effectiveDate() != null
                 ? request.effectiveDate()
-                : LocalDate.now();
+                : LocalDate.now(clock);
 
         validateDateNotBeforeAccountReference(effectiveDate, transaction.getAccount());
         transaction.confirm(effectiveDate);
