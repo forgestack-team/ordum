@@ -57,6 +57,8 @@ public class TransactionService {
                 category
         );
 
+        validateCategoryType(category, request.type());
+
         Transaction saved = transactionRepository.save(transaction);
         return TransactionResponse.from(saved);
     }
@@ -115,6 +117,9 @@ public class TransactionService {
                 account,
                 category
         );
+
+        validateCategoryType(category, request.type());
+
         Transaction saved = transactionRepository.save(transaction);
         return TransactionResponse.from(saved);
     }
@@ -179,4 +184,12 @@ public class TransactionService {
         String trimmed = value.trim();
         return trimmed.isEmpty() ? null : trimmed;
     }
+    
+    private void validateCategoryType(Category category, TransactionType type) {
+        if (category.getType() != type) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "A categoria deve ser do mesmo tipo do lançamento.");
+        }
+    }    
+
 }

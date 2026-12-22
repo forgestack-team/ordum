@@ -17,6 +17,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
+import org.junit.jupiter.api.AfterEach;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -200,6 +201,36 @@ class TransactionControllerTest {
         mockMvc.perform(post("/api/v1/transactions")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(payload))
+                .andExpect(status().isBadRequest());
+    }
+    
+        // Evita que lançamentos restantes quebrem a limpeza de outros testes (chave estrangeira)
+    @AfterEach
+    void cleanUp() {
+        transactionRepository.deleteAll();
+    }
+
+    private String payload(Object accountId, Object categoryId, String expectedDate) {
+        return """
+                {"description": "Teste", "amount": 10.00, "type": "EXPENSE",
+                 "accountId": "%s", "categoryId": "%s", "expectedDate": "%s"}
+                """.formatted(accountId, categoryId, expectedDate);
+    }
+
+    private String createTransaction() throws Exception {
+        String json = mockMvc.perform(post("/api/v1/transactions")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(payload(account.getId(), expenseCategory.getId(), "2026-01-15")))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        return com.jayway.jsonpath.JsonPath.read(json, "$.id");
+    }
+
+    @Test
+    void shouldRejectCategoryOfAnotherType() throws Exception {
+        mockMvc.perform(post("/api/v1/transactions")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(payload(account.getId(), incomeCategory.getId(), "2026-01-15")))
                 .andExpect(status().isBadRequest());
     }
 }
