@@ -261,5 +261,36 @@ class TransactionControllerTest {
                 .andExpect(status().isConflict());
     }
 
-    
+       @Test
+    void shouldReturnNotFoundForUnknownIds() throws Exception {
+        var unknown = java.util.UUID.randomUUID();
+        mockMvc.perform(delete("/api/v1/transactions/{id}", unknown))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(post("/api/v1/transactions").contentType(MediaType.APPLICATION_JSON)
+                        .content(payload(unknown, expenseCategory.getId(), "2026-01-15")))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(post("/api/v1/transactions").contentType(MediaType.APPLICATION_JSON)
+                        .content(payload(account.getId(), unknown, "2026-01-15")))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void shouldRejectDatesBeforeReferenceOnUpdateAndConfirm() throws Exception {
+        String id = createTransaction();
+        mockMvc.perform(put("/api/v1/transactions/{id}", id).contentType(MediaType.APPLICATION_JSON)
+                        .content(payload(account.getId(), expenseCategory.getId(), "2026-01-05")))
+                .andExpect(status().isBadRequest());
+        mockMvc.perform(patch("/api/v1/transactions/{id}/confirm", id)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"effectiveDate\": \"2026-01-05\"}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void shouldFilterByStatus() throws Exception {
+        createTransaction();
+        mockMvc.perform(get("/api/v1/transactions").param("status", "CONFIRMED"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(0)));
+    } 
 }
