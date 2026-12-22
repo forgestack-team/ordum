@@ -59,7 +59,7 @@ public class TransactionService {
 
         validateCategoryType(category, request.type());
 
-        Transaction saved = transactionRepository.save(transaction);
+        Transaction saved = transactionRepository.saveAndFlush(transaction);
         return TransactionResponse.from(saved);
     }
 
@@ -137,6 +137,11 @@ public class TransactionService {
     @Transactional
     public TransactionResponse confirm(UUID id, TransactionConfirmRequest request) {
         Transaction transaction = findTransactionOrThrow(id);
+    
+        if (transaction.getStatus() == TransactionStatus.CONFIRMED) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "O lançamento já está confirmado.");
+        }
+
         LocalDate effectiveDate = request != null && request.effectiveDate() != null
                 ? request.effectiveDate()
                 : LocalDate.now();
@@ -144,7 +149,7 @@ public class TransactionService {
         validateDateNotBeforeAccountReference(effectiveDate, transaction.getAccount());
         transaction.confirm(effectiveDate);
 
-        Transaction saved = transactionRepository.save(transaction);
+        Transaction saved = transactionRepository.saveAndFlush(transaction);
         return TransactionResponse.from(saved);
     }
 
@@ -153,7 +158,7 @@ public class TransactionService {
         Transaction transaction = findTransactionOrThrow(id);
         transaction.undoConfirmation();
 
-        Transaction saved = transactionRepository.save(transaction);
+        Transaction saved = transactionRepository.saveAndFlush(transaction);
         return TransactionResponse.from(saved);
     }
 

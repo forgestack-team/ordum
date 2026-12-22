@@ -251,4 +251,15 @@ class TransactionControllerTest {
                         .content(payload(newer.getId(), expenseCategory.getId(), "2026-02-10")))
                 .andExpect(status().isBadRequest());
     }
+
+        @Test
+    void shouldRejectSecondConfirmation() throws Exception {
+        String id = createTransaction();
+        mockMvc.perform(patch("/api/v1/transactions/{id}/confirm", id))
+                .andExpect(status().isOk());
+        mockMvc.perform(patch("/api/v1/transactions/{id}/confirm", id))
+                .andExpect(status().isConflict());
+    }
+
+    
 }
