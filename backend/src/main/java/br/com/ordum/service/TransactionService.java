@@ -105,15 +105,16 @@ public class TransactionService {
         Category category = findCategoryOrThrow(request.categoryId());
         validateDateNotBeforeAccountReference(request.expectedDate(), account);
 
-        transaction.setDescription(request.description().trim());
-        transaction.setAmount(request.amount());
-        transaction.setType(request.type());
-        transaction.setExpectedDate(request.expectedDate());
-        transaction.setPaymentMethod(request.paymentMethod());
-        transaction.setCounterparty(normalizeOptionalText(request.counterparty()));
-        transaction.setAccount(account);
-        transaction.setCategory(category);
-
+               transaction.update(
+                request.description().trim(),
+                request.amount(),
+                request.type(),
+                request.expectedDate(),
+                request.paymentMethod(),
+                normalizeOptionalText(request.counterparty()),
+                account,
+                category
+        );
         Transaction saved = transactionRepository.save(transaction);
         return TransactionResponse.from(saved);
     }

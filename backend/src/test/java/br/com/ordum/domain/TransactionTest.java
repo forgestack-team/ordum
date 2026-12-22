@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class TransactionTest {
 
@@ -36,5 +37,12 @@ class TransactionTest {
         transaction.undoConfirmation();
         assertThat(transaction.getStatus()).isEqualTo(TransactionStatus.PENDING);
         assertThat(transaction.getEffectiveDate()).isNull();
+    }
+        @Test
+    void shouldRejectInvalidData() {
+        assertThatThrownBy(() -> new Transaction(
+                "Mercado", BigDecimal.ZERO, TransactionType.EXPENSE,
+                LocalDate.of(2026, 1, 10), null, null, null, null))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }

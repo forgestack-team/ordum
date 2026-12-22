@@ -65,20 +65,37 @@ public class Transaction {
     protected Transaction() {
     }
 
-    public Transaction(
-            String description,
-            BigDecimal amount,
-            TransactionType type,
-            LocalDate expectedDate,
-            PaymentMethod paymentMethod,
-            String counterparty,
-            Account account,
-            Category category
-    ) {
+        public Transaction(String description, BigDecimal amount, TransactionType type,
+                       LocalDate expectedDate, PaymentMethod paymentMethod,
+                       String counterparty, Account account, Category category) {
+        apply(description, amount, type, expectedDate, paymentMethod, counterparty, account, category);
+    }
+
+    public void update(String description, BigDecimal amount, TransactionType type,
+                       LocalDate expectedDate, PaymentMethod paymentMethod,
+                       String counterparty, Account account, Category category) {
+        apply(description, amount, type, expectedDate, paymentMethod, counterparty, account, category);
+    }
+
+    private void apply(String description, BigDecimal amount, TransactionType type,
+                       LocalDate expectedDate, PaymentMethod paymentMethod,
+                       String counterparty, Account account, Category category) {
+        if (description == null || description.isBlank() || description.length() > 255) {
+            throw new IllegalArgumentException("A descrição é obrigatória e deve ter até 255 caracteres.");
+        }
+        if (amount == null || amount.signum() <= 0 || amount.stripTrailingZeros().scale() > 2) {
+            throw new IllegalArgumentException("O valor deve ser positivo, com até duas casas decimais.");
+        }
+        if (type == null || expectedDate == null || account == null || category == null) {
+            throw new IllegalArgumentException("Tipo, data prevista, conta e categoria são obrigatórios.");
+        }
+        if (counterparty != null && counterparty.length() > 150) {
+            throw new IllegalArgumentException("O remetente/destinatário deve ter até 150 caracteres.");
+        }
+
         this.description = description;
         this.amount = amount;
         this.type = type;
-        this.status = TransactionStatus.PENDING;
         this.expectedDate = expectedDate;
         this.paymentMethod = paymentMethod;
         this.counterparty = counterparty;
@@ -119,25 +136,25 @@ public class Transaction {
         return description;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
+    // public void setDescription(String description) {
+    //     this.description = description;
+    // }
 
     public BigDecimal getAmount() {
         return amount;
     }
 
-    public void setAmount(BigDecimal amount) {
-        this.amount = amount;
-    }
+    // public void setAmount(BigDecimal amount) {
+    //     this.amount = amount;
+    // }
 
     public TransactionType getType() {
         return type;
     }
 
-    public void setType(TransactionType type) {
-        this.type = type;
-    }
+    // public void setType(TransactionType type) {
+    //     this.type = type;
+    // }
 
     public TransactionStatus getStatus() {
         return status;
@@ -147,9 +164,9 @@ public class Transaction {
         return expectedDate;
     }
 
-    public void setExpectedDate(LocalDate expectedDate) {
-        this.expectedDate = expectedDate;
-    }
+    // public void setExpectedDate(LocalDate expectedDate) {
+    //     this.expectedDate = expectedDate;
+    // }
 
     public LocalDate getEffectiveDate() {
         return effectiveDate;
@@ -159,33 +176,33 @@ public class Transaction {
         return paymentMethod;
     }
 
-    public void setPaymentMethod(PaymentMethod paymentMethod) {
-        this.paymentMethod = paymentMethod;
-    }
+    // public void setPaymentMethod(PaymentMethod paymentMethod) {
+    //     this.paymentMethod = paymentMethod;
+    // }
 
     public String getCounterparty() {
         return counterparty;
     }
 
-    public void setCounterparty(String counterparty) {
-        this.counterparty = counterparty;
-    }
+    // public void setCounterparty(String counterparty) {
+    //     this.counterparty = counterparty;
+    // }
 
     public Account getAccount() {
         return account;
     }
 
-    public void setAccount(Account account) {
-        this.account = account;
-    }
+    // public void setAccount(Account account) {
+    //     this.account = account;
+    // }
 
     public Category getCategory() {
         return category;
     }
 
-    public void setCategory(Category category) {
-        this.category = category;
-    }
+    // public void setCategory(Category category) {
+    //     this.category = category;
+    // }
 
     public Instant getCreatedAt() {
         return createdAt;
